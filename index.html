@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orario ITI Marconi VR</title>
+  <link rel="stylesheet" href="Orario-Css.css">
+</head>
+<body>
+  <section class="screen" data-screen="landing" aria-label="Selezione ruolo">
+    <header class="nav">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="2" y="2" width="7" height="7" rx="2" fill="white" opacity=".9"/>
+              <rect x="11" y="2" width="7" height="7" rx="2" fill="white" opacity=".55"/>
+              <rect x="2" y="11" width="7" height="7" rx="2" fill="white" opacity=".55"/>
+              <rect x="11" y="11" width="7" height="7" rx="2" fill="white" opacity=".9"/>
+            </svg>
+          </div>
+          <span class="brand-name">ITI Marconi VR</span>
+        </div>
+        <div class="nav-badge" id="tzBadge">—</div>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <div class="landing-hero">
+        <p class="landing-eyebrow">Anno scolastico 2025/25</p>
+        <h1 class="landing-title">Orario<br>Settimanale</h1>
+        <p class="landing-sub">Scegli come accedere al tuo orario</p>
+      </div>
+
+      <div class="role-grid">
+        <button class="role-card" data-target="student" type="button" aria-label="Accedi come studente">
+          <div class="role-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="role-body">
+            <div class="role-label">Studenti</div>
+            <div class="role-desc">Visualizza l'orario della tua classe</div>
+          </div>
+          <div class="role-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </button>
+
+        <button class="role-card" data-target="teacher" type="button" aria-label="Accedi come docente">
+          <div class="role-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4M9 8h6M9 11h4"/>
+            </svg>
+          </div>
+          <div class="role-body">
+            <div class="role-label">Docenti</div>
+            <div class="role-desc">Accedi con la tua email istituzionale</div>
+          </div>
+          <div class="role-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </button>
+      </div>
+
+      <div class="landing-clock" role="status" aria-live="polite" aria-atomic="true">
+        <span id="landingTime" class="lc-time">--:--</span>
+        <span id="landingDate" class="lc-date">--</span>
+      </div>
+    </main>
+  </section>
+  <section class="screen" data-screen="student" aria-label="Orario studenti" hidden>
+    <header class="nav">
+      <div class="nav-inner">
+        <button class="back-btn" id="studentBack" type="button" aria-label="Torna alla home">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Home</span>
+        </button>
+        <div class="brand"><span class="brand-name">ITI Marconi VR</span></div>
+        <div class="nav-badge">Studenti</div>
+      </div>
+    </header>
+
+    <main class="app-layout">
+      <aside class="sidebar" aria-label="Pannello studente">
+        <div class="sidebar-inner">
+          <div class="sidebar-header">
+            <h2 class="sidebar-title">Orario Classi</h2>
+            <p class="sidebar-sub">Seleziona la classe per visualizzare l'orario settimanale</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="classeSelect">Classe</label>
+            <div class="select-wrap">
+              <select class="field-select" id="classeSelect" aria-required="true">
+                <option value="">Seleziona classe…</option>
+              </select>
+              <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="studentLoginBtn" type="button" disabled aria-disabled="true">
+            <span class="btn-label">Mostra orario</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+
+          <button class="btn-ghost" id="studentRefreshBtn" type="button" style="display:none" aria-label="Aggiorna dati dal server">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+              <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/>
+            </svg>
+            Aggiorna da server
+          </button>
+
+          <div class="sidebar-hint" id="studentHint" role="status" aria-live="polite"></div>
+
+          <div class="sidebar-clock">
+            <div class="sc-label">Ora locale (Roma)</div>
+            <div class="sc-time" id="sidebarTime" aria-live="off">--:--:--</div>
+            <div class="sc-date" id="sidebarDate">--</div>
+          </div>
+
+          <button class="btn-logout" id="studentLogoutBtn" type="button" style="display:none">
+            Esci dalla sessione
+          </button>
+        </div>
+      </aside>
+
+      <div class="timetable-area">
+        <div class="empty-state" id="studentEmpty">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18"/>
+              <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>
+            </svg>
+          </div>
+          <p class="empty-title">Nessuna classe selezionata</p>
+          <p class="empty-sub">Scegli una classe dal pannello laterale per visualizzare l'orario</p>
+        </div>
+        <div class="skeleton-wrap" id="studentSkeleton" hidden aria-hidden="true">
+          <div class="sk-title-row">
+            <div class="sk-block w60"></div><div class="sk-block w30"></div>
+          </div>
+          <div class="sk-grid">
+            <div class="sk-row"><div class="sk-cell sk-h"></div><div class="sk-cell sk-h"></div><div class="sk-cell sk-h"></div><div class="sk-cell sk-h"></div><div class="sk-cell sk-h"></div><div class="sk-cell sk-h"></div></div>
+            <div class="sk-row"><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div></div>
+            <div class="sk-row"><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div></div>
+            <div class="sk-row"><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div></div>
+            <div class="sk-row"><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div></div>
+            <div class="sk-row"><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div></div>
+            <div class="sk-row"><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div></div>
+          </div>
+        </div>
+        <div class="timetable-wrap" id="studentTimetable" hidden>
+          <div class="tt-header">
+            <div>
+              <h2 class="tt-class-name" id="ttStudentName"></h2>
+              <div class="tt-pills">
+                <span class="tt-pill">Lun – Ven</span>
+                <span class="tt-pill">7 ore</span>
+                <span class="tt-pill tt-now" id="ttNowLabel"></span>
+              </div>
+            </div>
+          </div>
+          <div class="tt-scroll">
+            <table class="tt-table" id="ttStudentTable" role="grid" aria-label="Orario settimanale">
+              <thead id="ttStudentThead"></thead>
+              <tbody id="ttStudentTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+  <section class="screen" data-screen="teacher" aria-label="Orario docenti" hidden>
+    <header class="nav">
+      <div class="nav-inner">
+        <button class="back-btn" id="teacherBack" type="button" aria-label="Torna alla home">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Home</span>
+        </button>
+        <div class="brand"><span class="brand-name">ITI Marconi VR</span></div>
+        <div class="nav-badge">Docenti</div>
+      </div>
+    </header>
+
+    <main class="app-layout">
+      <aside class="sidebar" aria-label="Pannello docente">
+        <div class="sidebar-inner">
+          <div class="sidebar-header">
+            <h2 class="sidebar-title">Accesso Docenti</h2>
+            <p class="sidebar-sub">Inserisci la tua email istituzionale per visualizzare il tuo orario</p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="teacherEmail">Email istituzionale</label>
+            <input class="field-input" id="teacherEmail" type="email"
+              placeholder="nome.cognome@marconiverona.edu.it"
+              autocomplete="email" aria-required="true"
+              aria-describedby="teacherHint">
+          </div>
+
+          <button class="btn-primary" id="teacherLoginBtn" type="button">
+            <span class="btn-label">Verifica e accedi</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+
+          <div class="sidebar-hint" id="teacherHint" role="alert" aria-live="assertive"></div>
+
+          <div class="sidebar-clock">
+            <div class="sc-label">Ora locale (Roma)</div>
+            <div class="sc-time" id="teacherSidebarTime" aria-live="off">--:--:--</div>
+            <div class="sc-date" id="teacherSidebarDate">--</div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="timetable-area">
+        <div class="empty-state" id="teacherEmpty">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <p class="empty-title">Accesso Docenti</p>
+          <p class="empty-sub">Verifica la tua email istituzionale per visualizzare il tuo orario settimanale</p>
+        </div>
+
+        <div class="skeleton-wrap" id="teacherSkeleton" hidden aria-hidden="true">
+          <div class="sk-title-row">
+            <div class="sk-block w60"></div><div class="sk-block w30"></div>
+          </div>
+          <div class="sk-grid">
+            <div class="sk-row"><div class="sk-cell sk-h"></div><div class="sk-cell sk-h"></div><div class="sk-cell sk-h"></div><div class="sk-cell sk-h"></div><div class="sk-cell sk-h"></div><div class="sk-cell sk-h"></div></div>
+            <div class="sk-row"><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div></div>
+            <div class="sk-row"><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div></div>
+            <div class="sk-row"><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div><div class="sk-cell"></div></div>
+          </div>
+        </div>
+
+        <div class="timetable-wrap" id="teacherTimetable" hidden>
+          <div class="tt-header">
+            <div>
+              <h2 class="tt-class-name" id="ttTeacherName"></h2>
+              <div class="tt-pills">
+                <span class="tt-pill">Lun – Ven</span>
+                <span class="tt-pill">7 ore</span>
+              </div>
+            </div>
+          </div>
+          <div class="tt-scroll">
+            <table class="tt-table" id="ttTeacherTable" role="grid" aria-label="Orario docente">
+              <thead id="ttTeacherThead"></thead>
+              <tbody id="ttTeacherTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script script src="Orario-Js.js"></script>
+</body>
+</html>
